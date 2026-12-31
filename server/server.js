@@ -411,6 +411,10 @@ const HOMEPAGE_SEO_CONTENT = `
       </div>
 
       <div style="margin-bottom:16px;">
+        <h3 style="font-size:1.05rem;font-weight:600;color:#111827;margin-bottom:4px;">Who is Vibe Talk for?</h3>
+        <p style="font-size:0.95rem;color:#4b5563;">Vibe Talk is built for individual adults (18+) for personal use, whatever their job, company size, or industry. It is a consumer social platform and is not a business or team chat tool.</p>
+      </div>
+      <div style="margin-bottom:16px;">
         <h3 style="font-size:1.05rem;font-weight:600;color:#111827;margin-bottom:4px;">Is Vibe Talk an Omegle alternative?</h3>
         <p style="font-size:0.95rem;color:#4b5563;">Yes. Vibe Talk provides a safe, modern alternative to Omegle and ChatHub, featuring verified guest sessions, WebRTC audio/video calls, and dedicated community groups with proactive anti-abuse reporting.</p>
       </div>

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import SupportChatWidget from './SupportChatWidget';
 
 /** Minimal layout for /start — centered auth card only (no marketing nav). Always light theme. */
 const AuthPageLayout = ({ children }) => {
@@ -47,6 +48,7 @@ const AuthPageLayout = ({ children }) => {
         </div>
         <p className="text-[11px] text-slate-400">© {new Date().getFullYear()} Vibe Talk · vibetalk.me</p>
       </footer>
+      <SupportChatWidget />
     </div>
   );
 };

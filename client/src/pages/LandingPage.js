@@ -133,6 +133,10 @@ const FAQS = [
     a: 'Never. Video calls use peer-to-peer WebRTC encryption, meaning streams travel directly between you and your partner. We never record, inspect, or save your video calls.',
   },
   {
+    q: 'Who is Vibe Talk for?',
+    a: 'Vibe Talk is built for individual adults (18+) for personal use, regardless of their job, company size, or industry. It is a consumer social platform for casual 1-on-1 or group chat — not a B2B, enterprise, or team communication tool.',
+  },
+  {
     q: 'Do any promotions, coupons, or paid plans apply?',
     a: 'No promotion, coupon, or discount is offered or needed because Vibe Talk is permanently and unconditionally 100% free for all adult users (18+). There are no paid tiers, coin packs, or limited-time trials.',
   },
