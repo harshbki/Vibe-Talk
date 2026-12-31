@@ -114,8 +114,14 @@ const HowItWorksPage = () => {
             Ready to Connect with New People?
           </h2>
           <p className="text-xs sm:text-sm text-base-content/70 max-w-lg mx-auto">
-            No registration required. Enter a nickname and join thousands chatting right now.
+            No registration required. Enter a nickname and connect 1-on-1 or in topic groups 24/7 — 100% free for adults 18+.
           </p>
+          <div className="flex flex-wrap justify-center gap-2 text-xs">
+            <Link to="/free-random-video-chat-no-signup" className="badge badge-outline p-3 hover:badge-primary">Free Video Chat</Link>
+            <Link to="/text-only-stranger-chat-no-camera" className="badge badge-outline p-3 hover:badge-primary">Text-Only (No Camera)</Link>
+            <Link to="/practice-english-speaking-no-signup" className="badge badge-outline p-3 hover:badge-primary">Practice English Free</Link>
+            <Link to="/anonymous-vent-chat-online-free" className="badge badge-outline p-3 hover:badge-primary">Anonymous Vent Chat</Link>
+          </div>
           <div>
             <Link to="/start" className="btn btn-primary font-bold px-8">
               Start Chatting in 5 Seconds &rarr;

@@ -61,20 +61,24 @@ const BENTO_FEATURES = [
 
 const KEYWORD_HIGHLIGHTS = [
   {
-    title: 'Random Chat with Strangers',
-    desc: 'Talk with strangers online safely and anonymously. Discover international perspectives, practice new languages, and make genuine friends across the globe.',
+    title: 'Free Video Chat (No Sign-Up)',
+    to: '/free-random-video-chat-no-signup',
+    desc: 'Start 1-on-1 peer-to-peer WebRTC video calls in your browser with zero coins, zero credit cards, and zero registration.',
   },
   {
-    title: 'Best Free Omegle Alternative',
-    desc: 'Looking for a cleaner, modern Omegle replacement? Vibe Talk delivers instant stranger video chat without annoying captchas, coins, or predatory subscription traps.',
+    title: 'Text-Only Mode (No Camera)',
+    to: '/text-only-stranger-chat-no-camera',
+    desc: 'Prefer typing quietly? Use text-only random chat without turning on your webcam or downloading any app.',
   },
   {
-    title: 'Chat with Girls & Diverse People',
-    desc: 'A respectful, female-friendly space where women and men can chat comfortably without being bombarded by vulgar bots or unsolicited harassment.',
+    title: 'Practice English With Strangers',
+    to: '/practice-english-speaking-no-signup',
+    desc: 'Build spoken English fluency and confidence with friendly global speakers for free — zero judgement, zero tutor fees.',
   },
   {
-    title: 'No Login & No App Download',
-    desc: 'Works seamlessly on mobile browsers (Android Chrome, iOS Safari) as well as desktop. Start chatting in 3 seconds as a guest with just a nickname.',
+    title: 'Mobile Browser Ready (24/7)',
+    to: '/random-video-chat-mobile-browser',
+    desc: 'Runs smoothly in iOS Safari, Android Chrome, Samsung Internet, Firefox, and Edge. Open 24/7 for adults 18+.',
   },
 ];
 
@@ -218,7 +222,7 @@ const LandingPage = () => {
 
               {/* Subtitle with Key Search Terms */}
               <p className="text-base sm:text-lg text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                Meet cool, friendly people worldwide in 3 seconds. Instant 1-on-1 random match, live cam-to-cam video, and anonymous text chat. Zero registration, no downloads, 100% free.
+                Instant 1-on-1 random match, encrypted WebRTC video, and anonymous text chat in your browser. For adults 18+ · Zero sign-up · No coins · 100% permanently free.
               </p>
 
               {/* Primary Call to Action Button Group */}
@@ -327,16 +331,17 @@ const LandingPage = () => {
           <h2 className="sr-only">Why Choose Vibe Talk for Random Stranger Chat</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {KEYWORD_HIGHLIGHTS.map((item) => (
-              <div
+              <Link
                 key={item.title}
-                className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-md transition-shadow"
+                to={item.to}
+                className="block bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-indigo-300 transition-all"
               >
                 <h3 className="font-bold text-sm text-slate-900 mb-1.5 flex items-center gap-2">
                   <span className="text-indigo-600 font-bold">✓</span>
                   {item.title}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

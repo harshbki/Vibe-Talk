@@ -50,7 +50,7 @@ const AboutPage = () => {
             Following the shutdown of classic stranger-chat websites like Omegle in late 2023, the internet was left flooded with ad-heavy, bot-filled, and unsafe clone sites. <strong>Vibe Talk (vibetalk.me)</strong> was built from the ground up to offer a clean, respectful, and technologically modern alternative.
           </p>
           <p className="text-sm sm:text-base text-base-content/70 leading-relaxed">
-            We believe that meeting people online should feel effortless, spontaneous, and above all, safe. Vibe Talk combines anonymous guest text chat, peer-to-peer WebRTC video calling, and interest-based topic communities into one seamless web application that requires zero app downloads.
+            We believe that meeting people online should feel effortless, spontaneous, and above all, safe. Open 24/7 for adults 18+ for personal use, Vibe Talk combines anonymous guest text chat, peer-to-peer WebRTC video calling, and interest-based topic communities into one fast browser app — 100% free forever with zero app downloads.
           </p>
         </section>
 
