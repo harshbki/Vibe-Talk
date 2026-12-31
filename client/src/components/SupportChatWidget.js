@@ -34,6 +34,7 @@ function getBotReply(query) {
 const SupportChatWidget = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
@@ -41,16 +42,32 @@ const SupportChatWidget = () => {
     },
   ]);
 
-  const sendMessage = (textToSend) => {
+  const sendMessage = async (textToSend) => {
     const clean = (textToSend ?? input).trim();
-    if (!clean) return;
-    const reply = getBotReply(clean);
-    setMessages((prev) => [
-      ...prev,
-      { sender: 'user', text: clean },
-      { sender: 'bot', text: reply },
-    ]);
+    if (!clean || loading) return;
+
+    const historySnapshot = messages;
+    setMessages((prev) => [...prev, { sender: 'user', text: clean }]);
     if (textToSend === undefined) setInput('');
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/support-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: clean, history: historySnapshot }),
+      });
+      if (!res.ok) throw new Error('API error');
+      const data = await res.json();
+      setMessages((prev) => [
+        ...prev,
+        { sender: 'bot', text: data.reply || getBotReply(clean) },
+      ]);
+    } catch {
+      setMessages((prev) => [...prev, { sender: 'bot', text: getBotReply(clean) }]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -89,6 +106,11 @@ const SupportChatWidget = () => {
                 {m.text}
               </div>
             ))}
+            {loading && (
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 mr-6 italic">
+                Typing...
+              </div>
+            )}
           </div>
 
           <div className="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
@@ -121,7 +143,8 @@ const SupportChatWidget = () => {
             />
             <button
               type="submit"
-              className="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+              disabled={loading}
+              className="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-bold"
             >
               Send
             </button>

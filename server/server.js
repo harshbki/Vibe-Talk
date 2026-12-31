@@ -754,6 +754,99 @@ app.get('/api/info', authLimiter, (req, res) => {
   });
 });
 
+// Real AI Support Chatbot endpoint (powered by Gemini 3.8 Flash, with safe fallback)
+const SUPPORT_SYSTEM_PROMPT = `You are Vibe Talk's helpful, friendly 24/7 AI Support Assistant on vibetalk.me.
+Reply concisely (2-4 sentences) in the same language the user uses (English or Hinglish/Hindi).
+Verified facts you MUST stick to:
+- Price: 100% permanently free ($0). No coins, no paywalls, no credit card, no subscriptions.
+- Promotions/Discounts: No promotion, coupon, or discount is offered or needed because all core features are permanently and unconditionally free.
+- Age rule: Strictly for adults 18+.
+- How to start: Visit https://vibetalk.me/start, enter any nickname, choose Male or Female, and click Join Chat. Zero sign-up, no email or phone number needed.
+- Availability: Open 24/7 with instant matching (no booking/scheduling required). Peak hours: 7:00 PM - 2:00 AM IST (1:30 PM - 8:30 PM UTC).
+- Browsers: Works in Google Chrome, Apple Safari (iOS & macOS), Mozilla Firefox, Microsoft Edge, and Samsung Internet via peer-to-peer WebRTC (no app download).
+- Privacy & Safety: Video calls are peer-to-peer and never recorded on servers. Built-in 1-tap Block and Report controls. Support email: support@vibetalk.me.
+Never invent paid plans, features, or fake URLs.`;
+
+const fallbackSupportReply = (query = '') => {
+  const q = String(query).toLowerCase();
+  if (q.includes('promo') || q.includes('discount') || q.includes('coupon') || q.includes('offer')) {
+    return 'No promotion, coupon, or discount is offered or needed because Vibe Talk is permanently and unconditionally 100% free for all adult users (18+).';
+  }
+  if (q.includes('free') || q.includes('price') || q.includes('cost') || q.includes('coin') || q.includes('paisa')) {
+    return 'Vibe Talk is 100% permanently free ($0) for adults 18+. There are no coins, subscriptions, or hidden charges.';
+  }
+  if (q.includes('start') || q.includes('join') || q.includes('sign') || q.includes('account') || q.includes('kaise')) {
+    return 'No account or sign-up is needed! Go to /start, enter any nickname, select Male or Female, and click Join Chat to match instantly 24/7.';
+  }
+  if (q.includes('browser') || q.includes('iphone') || q.includes('safari') || q.includes('android') || q.includes('mobile') || q.includes('app')) {
+    return 'Vibe Talk runs directly in your browser using WebRTC — no app download required. Supported browsers include Chrome, Safari (iOS), Firefox, Edge, and Samsung Internet.';
+  }
+  if (q.includes('age') || q.includes('18') || q.includes('safe') || q.includes('privacy')) {
+    return 'Vibe Talk is strictly for adults 18+. Calls are peer-to-peer over WebRTC (never recorded on servers) with 1-tap Block and Report controls.';
+  }
+  return 'Vibe Talk is a 100% free, 18+ browser-based random text & WebRTC video chat platform with zero sign-up. Visit /start to join with a nickname or email support@vibetalk.me!';
+};
+
+app.post('/api/support-chat', authLimiter, async (req, res) => {
+  try {
+    const rawMsg = req.body?.message;
+    if (typeof rawMsg !== 'string' || !rawMsg.trim()) {
+      return res.status(400).json({ message: 'Message is required' });
+    }
+    const userMessage = rawMsg.trim().slice(0, 500);
+    const history = Array.isArray(req.body?.history) ? req.body.history.slice(-6) : [];
+
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey) {
+      return res.json({ reply: fallbackSupportReply(userMessage), source: 'knowledge-base' });
+    }
+
+    const contents = [
+      ...history
+        .filter((m) => m && typeof m.text === 'string' && (m.sender === 'user' || m.sender === 'bot'))
+        .map((m) => ({
+          role: m.sender === 'user' ? 'user' : 'model',
+          parts: [{ text: m.text.slice(0, 500) }],
+        })),
+      { role: 'user', parts: [{ text: userMessage }] },
+    ];
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const apiRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SUPPORT_SYSTEM_PROMPT }] },
+          contents,
+          generationConfig: { temperature: 0.4, maxOutputTokens: 220 },
+        }),
+      }
+    );
+    clearTimeout(timer);
+
+    if (!apiRes.ok) {
+      return res.json({ reply: fallbackSupportReply(userMessage), source: 'knowledge-base' });
+    }
+
+    const data = await apiRes.json();
+    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (!replyText) {
+      return res.json({ reply: fallbackSupportReply(userMessage), source: 'knowledge-base' });
+    }
+
+    return res.json({ reply: replyText, source: 'gemini-3.8-flash' });
+  } catch (err) {
+    return res.json({
+      reply: fallbackSupportReply(req.body?.message || ''),
+      source: 'knowledge-base',
+    });
+  }
+});
+
 // Serve uploaded files in development only (production uses Cloudinary).
 const uploadsDir = path.join(__dirname, 'uploads');
 if (process.env.NODE_ENV !== 'production') {
