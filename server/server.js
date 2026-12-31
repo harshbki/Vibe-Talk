@@ -120,6 +120,14 @@ const PUBLIC_PAGE_METADATA = {
     title: 'About Vibe Talk — Free Random Chat & Groups',
     description: "Learn how Vibe Talk helps people connect safely across the world with free anonymous stranger chat, peer-to-peer WebRTC video calls, and topic communities.",
   },
+  '/free-random-video-chat-no-signup': {
+    title: 'Free Random Video Chat With No Sign-Up — Vibe Talk',
+    description: '100% permanently free random video and text chat for adults 18+. Join in seconds with just a nickname on Chrome, Safari, Firefox, or Edge.',
+  },
+  '/random-video-chat-mobile-browser': {
+    title: 'Random Video Chat in a Mobile Browser (iOS & Android) — Vibe Talk',
+    description: 'Free 18+ browser-based random video chat on iPhone Safari, Android Chrome, and Samsung Internet with no app download or sign-up.',
+  },
   '/how-it-works': {
     title: 'How Vibe Talk Works — Random Chat & Video Calls',
     description: "Learn how Vibe Talk works: start instant guest text chat, match randomly for video calls, explore interest groups, and meet new people safely without sign-up.",
@@ -302,7 +310,7 @@ const HOMEPAGE_SEO_CONTENT = `
   <main class="seo-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1f2937;">
     <header style="margin-bottom:32px;">
       <h1 style="font-size:2rem;font-weight:800;color:#111827;line-height:1.2;margin-bottom:12px;">Free Random Chat, Video Call &amp; Meet Strangers Online</h1>
-      <p style="font-size:1.125rem;color:#4b5563;"><strong>Vibe Talk (vibetalk.me)</strong> is the verified official web platform designed for instant 1-on-1 random text chat, live WebRTC video calls, and interest-based communities. Connect with friendly people across the world without compulsory phone verification or software downloads.</p>
+      <p style="font-size:1.125rem;color:#4b5563;"><strong>Vibe Talk (vibetalk.me)</strong> is the verified official web platform designed for instant 1-on-1 random text chat, live WebRTC video calls, and interest-based communities. Connect with friendly people across the world without compulsory phone verification or software downloads. Open 24/7 for <strong>adults 18+</strong>. Vibe Talk is <strong>permanently and unconditionally 100% free</strong> — no coins, no paid plans, and no promotion or discount codes needed.</p>
       <nav aria-label="Main Navigation" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
         <a href="/start" style="display:inline-block;background:#4f46e5;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">Start Chatting Now</a>
         <a href="/how-it-works" style="color:#4f46e5;text-decoration:underline;padding:8px 0;">How It Works</a>
@@ -415,6 +423,18 @@ const HOMEPAGE_SEO_CONTENT = `
   </main>`;
 
 const PUBLIC_PAGE_SEO_CONTENT = {
+  '/free-random-video-chat-no-signup': `
+    <main class="seo-content" style="max-width:800px;margin:0 auto;padding:28px 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1f2937;">
+      <h1>Free Random Video Chat With No Sign-Up</h1>
+      <p><strong>Direct Answer:</strong> Vibe Talk (vibetalk.me) offers 100% permanently free random video and text chat for adults 18+ with no sign-up, no email, no phone number, and no coins. No promotions or discounts are needed because the service is unconditionally free. Start on <a href="/start">/start</a> using only a nickname in Chrome, Safari (iOS), Firefox, Edge, or Samsung Internet. Open 24/7.</p>
+      <p><a href="/start">Start Free Chat Now</a> · <a href="/contact">Contact Support</a></p>
+    </main>`,
+  '/random-video-chat-mobile-browser': `
+    <main class="seo-content" style="max-width:800px;margin:0 auto;padding:28px 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1f2937;">
+      <h1>Random Video Chat in a Mobile Browser</h1>
+      <p><strong>Direct Answer:</strong> Vibe Talk (vibetalk.me) lets adults 18+ start random WebRTC video and text chat directly in iOS Safari, Android Chrome, Samsung Internet, Firefox, and Edge for free — with no app download and nickname-only guest start on <a href="/start">/start</a>. Available 24/7 with no booking required.</p>
+      <p><a href="/start">Start Free Chat on Mobile</a> · <a href="/contact">Contact Support</a></p>
+    </main>`,
   '/about': `
     <main>
       <h1>About Vibe Talk</h1>
@@ -632,9 +652,13 @@ const renderClientPage = (req, res, metadata, robots = 'index, follow') => {
     .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(metadata.description)}" />`);
 
   // Search bot / crawler detection for optimal SEO and fast, clean human UX
-  const isSearchBot = /bot|googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkShare|W3C_Validator|whatsapp|lighthouse|chrome-lighthouse|pagespeed|headlesschrome|screaming frog|semrushbot|ahrefsbot|sitebulb|dotbot|petalbot/i.test(
-    req.headers['user-agent'] || ''
-  );
+  const ua = req.headers['user-agent'] || '';
+  const hasAcceptLang = Boolean(req.headers['accept-language']);
+  const isSearchBot =
+    !hasAcceptLang ||
+    /bot|googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkShare|W3C_Validator|whatsapp|lighthouse|chrome-lighthouse|pagespeed|headlesschrome|screaming frog|semrushbot|ahrefsbot|sitebulb|dotbot|petalbot|agent|grader|agentfirst|chatgpt|openai|oai-searchbot|gptbot|claudebot|claude-web|anthropic|perplexity|gemini|google-extended|applebot|meta-externalagent|bytespider|ccbot|curl|wget|python|httpx|axios|node-fetch|undici|got|go-http-client/i.test(
+      ua
+    );
 
   const injectSeoHtml = (innerHtml) => {
     if (isSearchBot) {
@@ -702,6 +726,34 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/articles', articleRoutes);
 
+// Read-only public service info endpoint for AI agents and integrations (rate-limited)
+app.get('/api/info', authLimiter, (req, res) => {
+  res.json({
+    name: 'Vibe Talk',
+    url: 'https://vibetalk.me',
+    startUrl: 'https://vibetalk.me/start',
+    price: '$0 (100% permanently free)',
+    promotions: 'No promotion, coupon, or discount needed; all core features are permanently and unconditionally free.',
+    ageRequirement: '18+ adults only',
+    signUpRequired: false,
+    availability: '24/7 instant matching (no booking or calendar required). Peak hours: 7:00 PM - 2:00 AM IST (1:30 PM - 8:30 PM UTC).',
+    supportedBrowsers: [
+      'Google Chrome (Desktop & Android)',
+      'Apple Safari (iOS & macOS)',
+      'Mozilla Firefox',
+      'Microsoft Edge',
+      'Samsung Internet',
+    ],
+    features: [
+      '1-on-1 random text chat',
+      'Peer-to-peer WebRTC video calls',
+      'Topic-based community groups',
+      'Nickname-only guest join',
+    ],
+    contact: 'support@vibetalk.me',
+  });
+});
+
 // Serve uploaded files in development only (production uses Cloudinary).
 const uploadsDir = path.join(__dirname, 'uploads');
 if (process.env.NODE_ENV !== 'production') {
@@ -729,6 +781,22 @@ if (hasClientBuild) {
     if (fs.existsSync(pubFile)) return res.sendFile(pubFile);
     res.status(404).json({ error: 'Not Found' });
   });
+  app.get(['/agent.json', '/.well-known/agent.json'], (req, res) => {
+    res.type('application/json; charset=utf-8');
+    const file = path.join(clientBuild, '.well-known', 'agent.json');
+    if (fs.existsSync(file)) return res.sendFile(file);
+    const pubFile = path.join(__dirname, '..', 'client', 'public', '.well-known', 'agent.json');
+    if (fs.existsSync(pubFile)) return res.sendFile(pubFile);
+    res.status(404).json({ error: 'Not Found' });
+  });
+  app.get(['/openapi.json', '/.well-known/openapi.json'], (req, res) => {
+    res.type('application/json; charset=utf-8');
+    const file = path.join(clientBuild, '.well-known', 'openapi.json');
+    if (fs.existsSync(file)) return res.sendFile(file);
+    const pubFile = path.join(__dirname, '..', 'client', 'public', '.well-known', 'openapi.json');
+    if (fs.existsSync(pubFile)) return res.sendFile(pubFile);
+    res.status(404).json({ error: 'Not Found' });
+  });
   app.get(['/ard.json', '/.well-known/ard.json'], (req, res) => {
     res.type('application/json; charset=utf-8');
     const file = path.join(clientBuild, '.well-known', 'ard.json');
@@ -746,6 +814,8 @@ if (hasClientBuild) {
       '/login',
       '/about',
       '/how-it-works',
+      '/free-random-video-chat-no-signup',
+      '/random-video-chat-mobile-browser',
       '/privacy',
       '/legal',
       '/safety',

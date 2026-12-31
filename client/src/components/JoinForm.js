@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 const JoinForm = () => {
   const [nickname, setNickname] = useState('');
   const [gender, setGender] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [mode, setMode] = useState('guest');
   const [fullName, setFullName] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -13,6 +14,7 @@ const JoinForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (honeypot) return;
     if (mode === 'guest') {
       if (!nickname.trim() || !gender) return;
       try {
@@ -73,6 +75,16 @@ const JoinForm = () => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            <input
+              type="text"
+              name="website"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <label className="form-control w-full">
               <span className="label-text font-medium text-sm">Nickname</span>
               <input
@@ -89,23 +101,20 @@ const JoinForm = () => {
 
             {mode === 'guest' ? (
               <div>
-                <span className="label-text font-medium text-sm block mb-2">I am a…</span>
-                <div className="grid grid-cols-2 gap-2">
+                <span id="gender-label" className="label-text font-medium text-sm block mb-2">I am a…</span>
+                <div role="radiogroup" aria-labelledby="gender-label" className="grid grid-cols-2 gap-2">
                   {['Male', 'Female'].map((g) => (
-                    <label
+                    <button
                       key={g}
+                      type="button"
+                      role="radio"
+                      aria-checked={gender === g}
+                      aria-label={g}
+                      onClick={() => setGender(g)}
                       className={`btn btn-outline h-12 ${gender === g ? (g === 'Male' ? 'btn-primary' : 'btn-secondary') : ''}`}
                     >
-                      <input
-                        type="radio"
-                        name="gender"
-                        value={g}
-                        checked={gender === g}
-                        onChange={(e) => setGender(e.target.value)}
-                        className="hidden"
-                      />
                       {g === 'Male' ? '👨 Male' : '👩 Female'}
-                    </label>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -162,7 +171,9 @@ const JoinForm = () => {
           </form>
 
           {mode === 'guest' && (
-            <p className="text-xs text-center text-base-content/45">No registration needed.</p>
+            <p className="text-xs text-center text-base-content/55 leading-relaxed">
+              Open 24/7 — start chatting anytime, no scheduling needed. Instant matching starts when you click Join Chat. Peak hours: 7:00 PM – 2:00 AM IST (1:30 PM – 8:30 PM UTC). 18+ only.
+            </p>
           )}
 
           <div className="flex justify-center gap-4 text-xs text-base-content/45 pt-1 border-t border-base-200">

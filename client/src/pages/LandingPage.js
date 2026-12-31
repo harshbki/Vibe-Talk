@@ -132,6 +132,10 @@ const FAQS = [
     q: 'Are my video calls recorded or stored?',
     a: 'Never. Video calls use peer-to-peer WebRTC encryption, meaning streams travel directly between you and your partner. We never record, inspect, or save your video calls.',
   },
+  {
+    q: 'Do any promotions, coupons, or paid plans apply?',
+    a: 'No promotion, coupon, or discount is offered or needed because Vibe Talk is permanently and unconditionally 100% free for all adult users (18+). There are no paid tiers, coin packs, or limited-time trials.',
+  },
 ];
 
 const LandingPage = () => {

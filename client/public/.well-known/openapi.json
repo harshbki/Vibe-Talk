@@ -1,0 +1,58 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Vibe Talk Public Info API",
+    "version": "1.0.0",
+    "description": "Read-only public service metadata for Vibe Talk (vibetalk.me). Returns pricing, 18+ age requirement, 24/7 availability, supported browsers, and the /start guest-join URL. Does not provide automated chat-joining actions.",
+    "contact": {
+      "name": "Vibe Talk Support",
+      "email": "support@vibetalk.me",
+      "url": "https://vibetalk.me/contact"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://vibetalk.me",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/api/info": {
+      "get": {
+        "operationId": "getServiceInfo",
+        "summary": "Get Vibe Talk service metadata (read-only)",
+        "description": "Returns current pricing, promotions policy, 18+ audience rule, supported browsers, 24/7 availability, and the /start URL.",
+        "responses": {
+          "200": {
+            "description": "Public service metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "url": { "type": "string" },
+                    "startUrl": { "type": "string" },
+                    "price": { "type": "string" },
+                    "promotions": { "type": "string" },
+                    "ageRequirement": { "type": "string" },
+                    "signUpRequired": { "type": "boolean" },
+                    "availability": { "type": "string" },
+                    "supportedBrowsers": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "features": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

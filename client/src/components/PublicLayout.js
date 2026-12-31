@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import SupportChatWidget from './SupportChatWidget';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -12,6 +13,8 @@ const NAV_LINKS = [
 
 const FOOTER_EXPLORE = [
   { to: '/start', label: 'Start Random Chat' },
+  { to: '/free-random-video-chat-no-signup', label: 'Free Video Chat (No Sign-Up)' },
+  { to: '/random-video-chat-mobile-browser', label: 'Mobile Browser Video Chat' },
   { to: '/how-it-works', label: 'How Vibe Talk Works' },
   { to: '/about', label: 'About Our Community' },
   { to: '/about#groups', label: 'Topic Hangout Hubs' },
@@ -217,6 +220,7 @@ const PublicLayout = ({ children }) => {
           </div>
         </div>
       </footer>
+      <SupportChatWidget />
     </div>
   );
 };

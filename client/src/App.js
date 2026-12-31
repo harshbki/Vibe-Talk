@@ -30,6 +30,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage'));
 const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage'));
 const AdminArticlesPage = lazy(() => import('./pages/AdminArticlesPage'));
+const FreeRandomVideoChatPage = lazy(() => import('./pages/FreeRandomVideoChatPage'));
+const MobileBrowserVideoChatPage = lazy(() => import('./pages/MobileBrowserVideoChatPage'));
 
 // Core UI components
 import Navbar from './components/Navbar';
@@ -108,6 +110,8 @@ function App() {
                   <Route path="/login" element={<Navigate to="/start" replace />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/how-it-works" element={<HowItWorksPage />} />
+                  <Route path="/free-random-video-chat-no-signup" element={<FreeRandomVideoChatPage />} />
+                  <Route path="/random-video-chat-mobile-browser" element={<MobileBrowserVideoChatPage />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   <Route path="/legal" element={<LegalPage />} />
                   <Route path="/safety" element={<SafetyPage />} />

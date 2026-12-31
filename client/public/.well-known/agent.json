@@ -1,0 +1,30 @@
+{
+  "name": "Vibe Talk Official Assistant",
+  "description": "Read-only public information agent for Vibe Talk (vibetalk.me), a free 18+ browser-based random text and WebRTC video chat platform with nickname-only guest start and interest groups.",
+  "url": "https://vibetalk.me",
+  "provider": {
+    "organization": "Vibe Talk",
+    "url": "https://vibetalk.me",
+    "contactEmail": "support@vibetalk.me"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://vibetalk.me/llms.txt",
+  "openApiUrl": "https://vibetalk.me/.well-known/openapi.json",
+  "infoEndpoint": "https://vibetalk.me/api/info",
+  "startUrl": "https://vibetalk.me/start",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "skills": [
+    {
+      "id": "get-platform-info",
+      "name": "Get Vibe Talk Platform Info",
+      "description": "Returns pricing (100% permanently free, no promotions needed), age requirement (18+), supported browsers (Chrome, Safari iOS, Firefox, Edge, Samsung Internet), 24/7 availability, and the /start guest-join URL.",
+      "tags": ["pricing", "availability", "browsers", "age-policy", "start"]
+    }
+  ]
+}
