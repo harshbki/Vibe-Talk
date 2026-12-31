@@ -32,6 +32,9 @@ const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage'));
 const AdminArticlesPage = lazy(() => import('./pages/AdminArticlesPage'));
 const FreeRandomVideoChatPage = lazy(() => import('./pages/FreeRandomVideoChatPage'));
 const MobileBrowserVideoChatPage = lazy(() => import('./pages/MobileBrowserVideoChatPage'));
+const TextOnlyStrangerChatPage = lazy(() => import('./pages/TextOnlyStrangerChatPage'));
+const EnglishPracticeChatPage = lazy(() => import('./pages/EnglishPracticeChatPage'));
+const AnonymousVentChatPage = lazy(() => import('./pages/AnonymousVentChatPage'));
 
 // Core UI components
 import Navbar from './components/Navbar';
@@ -112,6 +115,9 @@ function App() {
                   <Route path="/how-it-works" element={<HowItWorksPage />} />
                   <Route path="/free-random-video-chat-no-signup" element={<FreeRandomVideoChatPage />} />
                   <Route path="/random-video-chat-mobile-browser" element={<MobileBrowserVideoChatPage />} />
+                  <Route path="/text-only-stranger-chat-no-camera" element={<TextOnlyStrangerChatPage />} />
+                  <Route path="/practice-english-speaking-no-signup" element={<EnglishPracticeChatPage />} />
+                  <Route path="/anonymous-vent-chat-online-free" element={<AnonymousVentChatPage />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   <Route path="/legal" element={<LegalPage />} />
                   <Route path="/safety" element={<SafetyPage />} />

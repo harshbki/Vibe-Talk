@@ -138,6 +138,18 @@ const PUBLIC_PAGE_METADATA = {
     title: 'Random Video Chat in a Mobile Browser (iOS & Android) — Vibe Talk',
     description: 'Free 18+ browser-based random video chat on iPhone Safari, Android Chrome, and Samsung Internet with no app download or sign-up.',
   },
+  '/text-only-stranger-chat-no-camera': {
+    title: 'Talk to Strangers Text Only in Browser (No Camera, No Sign-Up) — Vibe Talk',
+    description: '100% free text-only random chat for adults 18+ with no webcam, no app download, and no sign-up. Start in Chrome, Safari, Firefox, or Edge.',
+  },
+  '/practice-english-speaking-no-signup': {
+    title: 'Practice English Speaking With Strangers Free (No Sign-Up) — Vibe Talk',
+    description: 'Improve spoken English fluency with friendly global strangers for free in your browser. Zero registration, zero tutor fees, 18+.',
+  },
+  '/anonymous-vent-chat-online-free': {
+    title: 'Anonymous Vent Chat Online Free (No Login, 24/7) — Vibe Talk',
+    description: 'Talk anonymously with empathetic strangers 24/7 for free. No email, phone number, or account needed. Adults 18+.',
+  },
   '/how-it-works': {
     title: 'How Vibe Talk Works — Random Chat & Video Calls',
     description: "Learn how Vibe Talk works: start instant guest text chat, match randomly for video calls, explore interest groups, and meet new people safely without sign-up.",
@@ -448,6 +460,24 @@ const PUBLIC_PAGE_SEO_CONTENT = {
       <h1>Random Video Chat in a Mobile Browser</h1>
       <p><strong>Direct Answer:</strong> Vibe Talk (vibetalk.me) lets adults 18+ start random WebRTC video and text chat directly in iOS Safari, Android Chrome, Samsung Internet, Firefox, and Edge for free — with no app download and nickname-only guest start on <a href="/start">/start</a>. Available 24/7 with no booking required.</p>
       <p><a href="/start">Start Free Chat on Mobile</a> · <a href="/contact">Contact Support</a></p>
+    </main>`,
+  '/text-only-stranger-chat-no-camera': `
+    <main class="seo-content" style="max-width:800px;margin:0 auto;padding:28px 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1f2937;">
+      <h1>Talk to Strangers Text Only in Browser (No Camera, No Sign-Up)</h1>
+      <p><strong>Direct Answer:</strong> Vibe Talk (vibetalk.me) lets adults 18+ start 100% free text-only random chat directly in Chrome, Safari, Firefox, or Edge with no webcam required, no app download, and no sign-up. Pick a nickname on <a href="/start">/start</a> 24/7.</p>
+      <p><a href="/start">Start Text Chat</a> · <a href="/contact">Contact Support</a></p>
+    </main>`,
+  '/practice-english-speaking-no-signup': `
+    <main class="seo-content" style="max-width:800px;margin:0 auto;padding:28px 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1f2937;">
+      <h1>Practice English Speaking With Strangers Free (No Sign-Up)</h1>
+      <p><strong>Direct Answer:</strong> Vibe Talk (vibetalk.me) gives adults 18+ a 100% free way to practice English conversation with real people worldwide — with no account, no tutor fees, and no app download. Join via <a href="/start">/start</a> in Chrome, Safari, Firefox, or Edge.</p>
+      <p><a href="/start">Start Practicing Free</a> · <a href="/contact">Contact Support</a></p>
+    </main>`,
+  '/anonymous-vent-chat-online-free': `
+    <main class="seo-content" style="max-width:800px;margin:0 auto;padding:28px 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1f2937;">
+      <h1>Anonymous Vent Chat Online Free (No Login, 24/7)</h1>
+      <p><strong>Direct Answer:</strong> Vibe Talk (vibetalk.me) offers 100% free anonymous peer chat for adults 18+, open 24/7 in any browser with no email, phone number, or account. Start on <a href="/start">/start</a> with only a nickname.</p>
+      <p><a href="/start">Join Anonymously</a> · <a href="/contact">Contact Support</a></p>
     </main>`,
   '/about': `
     <main>
@@ -923,6 +953,9 @@ if (hasClientBuild) {
       '/how-it-works',
       '/free-random-video-chat-no-signup',
       '/random-video-chat-mobile-browser',
+      '/text-only-stranger-chat-no-camera',
+      '/practice-english-speaking-no-signup',
+      '/anonymous-vent-chat-online-free',
       '/privacy',
       '/legal',
       '/safety',
