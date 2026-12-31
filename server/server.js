@@ -102,6 +102,16 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Real-time live online user count from Socket.IO (before apiLimiter)
+app.get('/api/live-stats', (req, res) => {
+  const liveCount = io?.sockets?.sockets?.size || 0;
+  res.set('Cache-Control', 'no-store');
+  res.json({
+    onlineCount: liveCount,
+    updatedAt: new Date().toISOString(),
+  });
+});
+
 app.use('/api', apiLimiter);
 
 const clientBuild = path.join(__dirname, '..', 'client', 'build');

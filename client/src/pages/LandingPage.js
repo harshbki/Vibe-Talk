@@ -143,6 +143,29 @@ const LandingPage = () => {
   const [heroOk, setHeroOk] = useState(true);
   const [readMore, setReadMore] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
+  const [liveCount, setLiveCount] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const fetchLiveStats = async () => {
+      try {
+        const res = await fetch('/api/live-stats');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && typeof data.onlineCount === 'number') {
+          setLiveCount(data.onlineCount);
+        }
+      } catch {
+        /* ignore network blip */
+      }
+    };
+    fetchLiveStats();
+    const timer = setInterval(fetchLiveStats, 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
 
   useEffect(() => {
     if (window.location.hash === '#start') {
@@ -173,7 +196,11 @@ const LandingPage = () => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
-                <span>1,420+ People Vibing Live Right Now</span>
+                <span>
+                  {liveCount === null
+                    ? 'Live & Ready to Chat'
+                    : `${liveCount.toLocaleString()} ${liveCount === 1 ? 'Person' : 'People'} Vibing Live Right Now`}
+                </span>
               </div>
 
               {/* High-Impact Headline */}

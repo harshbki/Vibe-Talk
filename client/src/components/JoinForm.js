@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -9,8 +9,31 @@ const JoinForm = () => {
   const [mode, setMode] = useState('guest');
   const [fullName, setFullName] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
+  const [liveCount, setLiveCount] = useState(null);
   const { login, profileLogin, loading, error, nicknameSuggestions } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    const fetchLiveStats = async () => {
+      try {
+        const res = await fetch('/api/live-stats');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && typeof data.onlineCount === 'number') {
+          setLiveCount(data.onlineCount);
+        }
+      } catch {
+        /* ignore */
+      }
+    };
+    fetchLiveStats();
+    const timer = setInterval(fetchLiveStats, 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -55,6 +78,11 @@ const JoinForm = () => {
             <p className="text-sm text-base-content/55 mt-1">
               Chat anonymously with people around you.
             </p>
+            {liveCount !== null && (
+              <p className="text-xs font-semibold text-emerald-600 mt-1.5">
+                ● {liveCount.toLocaleString()} {liveCount === 1 ? 'person' : 'people'} vibing live right now
+              </p>
+            )}
           </div>
 
           <div className="join w-full">
