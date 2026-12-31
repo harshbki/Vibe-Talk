@@ -87,7 +87,7 @@ app.set('trust proxy', 1);
 // Middleware
 app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
 app.use(cors({ origin: corsCallback }));
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 app.use(requestLogger);
 
 // Lightweight health (no DB required) — before /api rate limiter (Render pings this)

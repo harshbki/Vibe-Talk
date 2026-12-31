@@ -87,10 +87,14 @@ router.put('/update', requireSelfBody('userId'), async (req, res, next) => {
   try {
     const { userId, nickname, gender } = req.body;
     const updates = {};
-    if (nickname) {
-      const existing = await User.findOne({ nickname, _id: { $ne: userId } });
+    if (nickname !== undefined) {
+      if (typeof nickname !== 'string' || !nickname.trim()) {
+        return res.status(400).json({ message: 'Invalid nickname' });
+      }
+      const cleanNick = nickname.trim();
+      const existing = await User.findOne({ nickname: cleanNick, _id: { $ne: userId } });
       if (existing) return res.status(409).json({ message: 'Nickname already taken' });
-      updates.nickname = nickname;
+      updates.nickname = cleanNick;
     }
     if (gender && ['Male', 'Female'].includes(gender)) updates.gender = gender;
     const { privacy, notifications: notifPrefs } = req.body;

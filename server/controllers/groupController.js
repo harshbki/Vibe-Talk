@@ -5,13 +5,14 @@ const Notification = require('../models/Notification');
 // Create a new group
 const createGroup = async (req, res, next) => {
   try {
-    const { name, adminId, memberIds, isPrivate } = req.body;
+    const { name, memberIds, isPrivate } = req.body;
+    const adminId = req.userId;
 
-    if (!name || !adminId) {
+    if (typeof name !== 'string' || !name.trim() || !adminId) {
       return res.status(400).json({ message: 'Group name and adminId are required' });
     }
 
-    const allMembers = Array.from(new Set([adminId, ...(memberIds || [])]));
+    const allMembers = Array.from(new Set([adminId, ...(Array.isArray(memberIds) ? memberIds : [])]));
 
     const group = await Group.create({
       name,
@@ -65,7 +66,8 @@ const getGroupById = async (req, res, next) => {
 const addMember = async (req, res, next) => {
   try {
     const { groupId } = req.params;
-    const { userId, requesterId } = req.body;
+    const { userId } = req.body;
+    const requesterId = req.userId;
 
     const group = await Group.findById(groupId);
     if (!group) {
@@ -94,7 +96,8 @@ const addMember = async (req, res, next) => {
 const removeMember = async (req, res, next) => {
   try {
     const { groupId } = req.params;
-    const { userId, requesterId } = req.body;
+    const { userId } = req.body;
+    const requesterId = req.userId;
 
     const group = await Group.findById(groupId);
     if (!group) {
@@ -123,7 +126,7 @@ const removeMember = async (req, res, next) => {
 const deleteGroup = async (req, res, next) => {
   try {
     const { groupId } = req.params;
-    const { requesterId } = req.body;
+    const requesterId = req.userId;
 
     const group = await Group.findById(groupId);
     if (!group) {
@@ -169,7 +172,7 @@ const getAllPublicGroups = async (req, res, next) => {
 const joinGroup = async (req, res, next) => {
   try {
     const { groupId } = req.params;
-    const { userId } = req.body;
+    const userId = req.userId;
 
     const group = await Group.findById(groupId);
     if (!group) return res.status(404).json({ message: 'Group not found' });
@@ -195,7 +198,7 @@ const joinGroup = async (req, res, next) => {
 const requestJoinGroup = async (req, res, next) => {
   try {
     const { groupId } = req.params;
-    const { userId } = req.body;
+    const userId = req.userId;
 
     const group = await Group.findById(groupId);
     if (!group) return res.status(404).json({ message: 'Group not found' });
@@ -239,7 +242,8 @@ const requestJoinGroup = async (req, res, next) => {
 const approveJoinRequest = async (req, res, next) => {
   try {
     const { groupId } = req.params;
-    const { userId, requesterId } = req.body;
+    const { userId } = req.body;
+    const requesterId = req.userId;
 
     const group = await Group.findById(groupId);
     if (!group) return res.status(404).json({ message: 'Group not found' });
@@ -268,7 +272,8 @@ const approveJoinRequest = async (req, res, next) => {
 const rejectJoinRequest = async (req, res, next) => {
   try {
     const { groupId } = req.params;
-    const { userId, requesterId } = req.body;
+    const { userId } = req.body;
+    const requesterId = req.userId;
 
     const group = await Group.findById(groupId);
     if (!group) return res.status(404).json({ message: 'Group not found' });

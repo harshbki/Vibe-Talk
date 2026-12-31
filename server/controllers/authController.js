@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const crypto = require('crypto');
 const User = require('../models/User');
 const { isProfileComplete, syncProfileCompleteFlag } = require('../utils/profileUtils');
@@ -25,9 +26,10 @@ const guestLogin = async (req, res, next) => {
   try {
     let { nickname, gender } = req.body;
 
-    if (!nickname || !gender) {
+    if (typeof nickname !== 'string' || !nickname.trim() || typeof gender !== 'string') {
       return res.status(400).json({ message: 'Nickname and gender are required' });
     }
+    nickname = nickname.trim();
 
     if (!['Male', 'Female'].includes(gender)) {
       return res.status(400).json({ message: 'Gender must be Male or Female' });
@@ -57,6 +59,9 @@ const guestLogin = async (req, res, next) => {
 
 const getUserById = async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid user ID format' });
+    }
     const user = await User.findById(req.params.id);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
@@ -74,11 +79,18 @@ const profileLogin = async (req, res, next) => {
   try {
     const { nickname, fullName, dateOfBirth } = req.body;
 
-    if (!nickname || !fullName || !dateOfBirth) {
+    if (
+      typeof nickname !== 'string' ||
+      !nickname.trim() ||
+      typeof fullName !== 'string' ||
+      !fullName.trim() ||
+      typeof dateOfBirth !== 'string' ||
+      !dateOfBirth.trim()
+    ) {
       return res.status(400).json({ message: 'Nickname, full name, and date of birth are required' });
     }
 
-    const user = await User.findOne({ nickname });
+    const user = await User.findOne({ nickname: nickname.trim() });
     if (!user) {
       return res.status(404).json({ message: 'No account found with this nickname' });
     }
